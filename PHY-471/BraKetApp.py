@@ -2,7 +2,7 @@ import sympy as sp
 from sympy import sqrt
 from sympy.physics import quantum as spq
 
-from tkinter import *
+from tkinter import * # type: ignore
 from tkinter import ttk
 
 import os
@@ -60,7 +60,7 @@ def TryInnerProd(*args):
 def TryRealInnerProd(*args):
     ketPsi_loc = MakeKet(ketPsi.get(),global_var_dict,input_maps)
     braPhi_loc = spq.Dagger(MakeKet(ketPhi.get(),global_var_dict,input_maps,))
-    braPhiPsiket_loc = spq.qapply((braPhi_loc*ketPsi_loc).expand(quantum=True)).doit()
+    braPhiPsiket_loc = spq.qapply((braPhi_loc*ketPsi_loc).expand(quantum=True)).doit() # type: ignore
     braPhiPsiket.set(str(braPhiPsiket_loc).replace("*",""))
 def ClearOrthDict(*args):
     LibMan.clear_reg()
@@ -129,7 +129,7 @@ root.rowconfigure(0, weight=1)
 
 mainframe.columnconfigure(2,weight=1)
 for i in mainframe.winfo_children():
-    i.grid_configure(padx=5,pady=5)
+    i.grid_configure(padx=5,pady=5) # type: ignore
     if isinstance(i,ttk.Label):
         i.configure(wraplength=400)
 
